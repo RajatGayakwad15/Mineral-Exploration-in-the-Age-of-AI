@@ -1,0 +1,38 @@
+---
+import type { Theme } from "../data/seminar";
+import { keyAreas } from "../data/seminar";
+interface Props { theme: Theme; }
+const { theme } = Astro.props;
+const c = theme === "dark"
+  ? { section: "bg-silver text-black", sub: "text-haze", dot: "bg-kiwi-700", eyebrow: "text-kiwi-700", card: "bg-white/50 border border-black/10", imgBorder: "border-black/10" }
+  : { section: "bg-white text-ink", sub: "text-muted", dot: "bg-kiwi-600", eyebrow: "text-muted", card: "bg-beige", imgBorder: "border-ink/10" };
+---
+<section id="discussion" class={`px-6 py-20 sm:py-32 ${c.section}`}>
+  <div class="max-w-[1312px] mx-auto flex flex-col gap-10 sm:gap-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+      <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-6">
+        <p class={`eyebrow ${c.eyebrow}`}>{keyAreas.eyebrow}</p>
+        <h2 class="display-xl">{keyAreas.title}</h2>
+      </div>
+      <div class={`lg:col-span-7 border ${c.imgBorder}`}>
+        <img
+          src="/images/image3.png"
+          alt="Drone and satellite geospatial mapping for mineral exploration"
+          class="w-full aspect-[21/9] object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class={`p-5 sm:p-6 lg:p-8 ${c.card}`}>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        {keyAreas.items.map((item) => (
+          <li class="flex gap-3">
+            <span class={`shrink-0 mt-2 size-1.5 ${c.dot}`}></span>
+            <span class={`body-md ${c.sub}`}>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

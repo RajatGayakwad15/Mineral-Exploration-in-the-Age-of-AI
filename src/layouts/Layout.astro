@@ -1,0 +1,34 @@
+---
+import "../globals.css";
+import type { Theme } from "../data/seminar";
+
+interface Props { theme: Theme; }
+const { theme } = Astro.props;
+const bodyClass =
+  theme === "dark"
+    ? "antialiased font-sans text-black bg-silver"
+    : "antialiased font-sans text-ink bg-white";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/images/Indian_Institute_of_Technology_Bombay_Logo.svg.png" />
+    <link rel="apple-touch-icon" href="/images/Indian_Institute_of_Technology_Bombay_Logo.svg.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Mineral Exploration in the Age of AI | IIT Bombay</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

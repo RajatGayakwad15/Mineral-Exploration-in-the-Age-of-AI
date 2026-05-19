@@ -1,0 +1,33 @@
+---
+import type { Theme } from "../data/seminar";
+import { contact } from "../data/seminar";
+interface Props { theme: Theme; }
+const { theme } = Astro.props;
+const c = theme === "dark"
+  ? { f: "bg-silver-dark text-black", link: "opacity-70 hover:opacity-100" }
+  : { f: "bg-kiwi-900 text-frost", link: "opacity-70 hover:opacity-100" };
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#discussion", label: "Discussion" },
+  { href: "#roundtable", label: "Roundtable" },
+  { href: "#schedule", label: "Schedule" },
+  { href: "#details", label: "Details" },
+  { href: "#contact", label: "Contact" },
+];
+---
+<footer class={`px-6 pt-20 pb-6 mt-auto ${c.f}`}>
+  <div class="w-full max-w-[1312px] mx-auto flex flex-col gap-6 md:flex-row md:justify-between md:items-center">
+    <div class="flex flex-col gap-1">
+      <p class="headline-sm">{contact.organization}</p>
+      <p class="body-sm opacity-70">{contact.email}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-6 md:gap-8">
+      {links.map((l) => (
+        <a class={`text-sm uppercase tracking-wide font-mono ${c.link}`} href={l.href}>{l.label}</a>
+      ))}
+    </div>
+  </div>
+  <p class="w-full max-w-[1312px] mx-auto body-xs opacity-50 mt-10">
+    © 2026 IIT Bombay · Mineral Exploration in the Age of AI
+  </p>
+</footer>

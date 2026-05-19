@@ -1,0 +1,86 @@
+---
+import type { Theme } from "../data/seminar";
+import { schedule } from "../data/seminar";
+interface Props { theme: Theme; }
+const { theme } = Astro.props;
+const c = theme === "dark"
+  ? {
+      section: "bg-silver text-black",
+      sub: "text-haze",
+      eyebrow: "text-kiwi-700",
+      table: "border-black/15",
+      head: "bg-kiwi-700 text-white",
+      row: "border-black/10",
+      rowAlt: "bg-white/40",
+      rowFeatured: "bg-white/60",
+      time: "text-kiwi-800",
+    }
+  : {
+      section: "bg-white text-ink",
+      sub: "text-muted",
+      eyebrow: "text-muted",
+      table: "border-ink/15",
+      head: "bg-kiwi-900 text-frost",
+      row: "border-ink/10",
+      rowAlt: "bg-beige/50",
+      rowFeatured: "bg-beige",
+      time: "text-kiwi-700",
+    };
+---
+<section id="schedule" class={`px-6 py-20 sm:py-32 ${c.section}`}>
+  <div class="max-w-[1312px] mx-auto flex flex-col gap-10 sm:gap-12">
+    <div class="flex flex-col gap-4 sm:gap-6">
+      <p class={`eyebrow ${c.eyebrow}`}>{schedule.eyebrow}</p>
+      <h2 class="display-xl">{schedule.title}</h2>
+      <p class={`font-mono text-sm tracking-wide ${c.sub}`}>
+        {schedule.date} · {schedule.venue}
+      </p>
+    </div>
+
+    <div class={`overflow-x-auto border ${c.table}`}>
+      <table class="w-full min-w-[640px] border-collapse text-left">
+        <thead>
+          <tr class={c.head}>
+            <th scope="col" class="eyebrow px-4 py-4 sm:px-6 sm:py-5 w-[28%] sm:w-[22%] align-top">Time</th>
+            <th scope="col" class="eyebrow px-4 py-4 sm:px-6 sm:py-5 w-[32%] sm:w-[28%] align-top">Session</th>
+            <th scope="col" class="eyebrow px-4 py-4 sm:px-6 sm:py-5 align-top">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {schedule.items.map((item, idx) => (
+            <tr
+              class={`border-t ${c.row} ${item.featured ? c.rowFeatured : idx % 2 === 1 ? c.rowAlt : ""}`}
+            >
+              <td class={`font-mono text-sm px-4 py-4 sm:px-6 sm:py-5 align-top whitespace-nowrap ${c.time}`}>
+                {item.time}
+              </td>
+              <td class="px-4 py-4 sm:px-6 sm:py-5 align-top">
+                <p class={item.featured ? "headline-md" : "headline-sm"}>{item.title}</p>
+                {item.theme && (
+                  <p class={`body-sm mt-2 ${c.sub}`}>
+                    <span class="font-medium text-inherit">Theme:</span> {item.theme}
+                  </p>
+                )}
+                {item.speaker && (
+                  <p class={`body-sm mt-1 ${c.sub}`}>{item.speaker}</p>
+                )}
+              </td>
+              <td class={`px-4 py-4 sm:px-6 sm:py-5 align-top body-md ${c.sub}`}>
+                {item.description && <p class="mb-2">{item.description}</p>}
+                {item.bullets && item.bullets.length > 0 ? (
+                  <ul class="flex flex-col gap-1.5 list-disc pl-4">
+                    {item.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  !item.description && !item.theme && !item.speaker && <span class="opacity-50">—</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

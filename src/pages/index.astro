@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import KeyAreas from "../components/KeyAreas.astro";
+import Roundtable from "../components/Roundtable.astro";
+import Schedule from "../components/Schedule.astro";
+import Countdown from "../components/Countdown.astro";
+import Details from "../components/Details.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+const theme = "dark" as const;
+---
+<Layout theme={theme}>
+  <Nav theme={theme} />
+  <Hero theme={theme} />
+  <About theme={theme} />
+  <KeyAreas theme={theme} />
+  <Roundtable theme={theme} />
+  <Schedule theme={theme} />
+  <Countdown theme={theme} />
+  <Details theme={theme} />
+  <Contact theme={theme} />
+  <Footer theme={theme} />
+</Layout>
