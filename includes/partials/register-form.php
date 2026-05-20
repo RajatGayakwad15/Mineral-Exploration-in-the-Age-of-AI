@@ -140,10 +140,6 @@ $fields = $googleForm['fields'];
       return;
     }
 
-    if (phoneEl && dial) {
-      phoneEl.value = dial + " " + localPhone;
-    }
-
     submitting = true;
     const btn = form.querySelector("[data-btn-label]");
     if (btn) btn.textContent = "Submitting…";
