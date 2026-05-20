@@ -1,47 +1,27 @@
-# Astro Starter Kit: Basics
+# Mineral Exploration in the Age of AI — IIT Bombay
 
-```sh
-npm create astro@latest -- --template basics
-```
+Invite-only workshop landing page with registration linked to Google Forms.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Run the site (PHP only)
 
-## 🚀 Project Structure
+See **[README_PHP.md](./README_PHP.md)** for step-by-step setup:
 
-Inside of your Astro project, you'll see the following folders and files:
+1. Copy `.env.example` → `.env` and add Google Form IDs  
+2. Put images in `public/images/`  
+3. Run: `php -S localhost:8080 -t public`  
+4. Open http://localhost:8080  
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Google Form wiring: **[GOOGLE_FORM_SETUP.md](./GOOGLE_FORM_SETUP.md)**
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Registration fields
 
-## 🧞 Commands
+- Full name  
+- Email  
+- Country code  
+- Phone number  
+- Expertise  
+- Designation  
 
-All commands are run from the root of the project, from a terminal:
+## Legacy Astro files
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-# Mineral-Exploration-in-the-Age-of-AI
+The `src/` folder contains an older Astro version. **Use the PHP site in `public/`** — no Node.js or `npm` required.
